@@ -9,8 +9,24 @@ https://docs.djangoproject.com/en/5.2/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
+from django.core.exceptions import ImproperlyConfigured
 
 from pathlib import Path
+
+import os
+import dj_database_url
+
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except Exception:
+    pass
+
+
+db_url = os.getenv('DATABASE_URL')
+if not db_url:
+    raise ImproperlyConfigured('DATABASE_URL is not set')
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -20,7 +36,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-ax*#g%2yhd!5asao@@ukd=z(m(y*b)ejex63z4l5rxkg99d7bl'
+SECRET_KEY = os.getenv('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -75,10 +91,10 @@ WSGI_APPLICATION = 'were_to_go.wsgi.application'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    'default': dj_database_url.config(
+        default=db_url,
+        conn_max_age=int(os.getenv('PG_CONN_MAX_AGE', 60))
+    )
 }
 
 
