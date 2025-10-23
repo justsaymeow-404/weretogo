@@ -1,6 +1,7 @@
 from django.urls import reverse
-from django.shortcuts import render
+from django.shortcuts import render, HttpResponse
 from django.views.generic import TemplateView
+from django.http import JsonResponse
 
 from places.models import Place
 
@@ -44,3 +45,22 @@ class IndexView(TemplateView):
         context["places_geojson"] = self.build_feature_collection(self.get_queryset())
         return context
 
+
+def place_detail(request, pk:int):
+    place = Place.objects.filter(pk=pk).first()
+    images_qs = getattr(place, 'images', None)
+    imgs = []
+
+    if images_qs is not None:
+        imgs = [img.image.url for img in images_qs.order_by('id')]
+    data = {
+        "title": place.title,
+        "imgs": imgs,
+        "description_short": place.short_description,
+        "description_long": place.long_description,
+        "coordinates": {
+            "lng": str(place.lng),
+            "lat": str(place.lat)
+        }
+    }
+    return JsonResponse(data, json_dumps_params={"ensure_ascii": False})
