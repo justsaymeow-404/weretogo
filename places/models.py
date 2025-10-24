@@ -1,12 +1,13 @@
 from django.db import models
 from django.contrib import admin
 from django.utils.html import format_html
+from django_ckeditor_5.fields import CKEditor5Field
 
 
 class Place(models.Model):
     title = models.CharField(max_length=128)
-    short_description = models.TextField(null=True, blank=True)
-    long_description = models.TextField(null=True, blank=True)
+    short_description = CKEditor5Field('Краткое описание', config_name='default')
+    long_description = CKEditor5Field('Полное описание', config_name='default')
     lng = models.DecimalField(max_digits=17, decimal_places=14)
     lat = models.DecimalField(max_digits=16, decimal_places=14)
 

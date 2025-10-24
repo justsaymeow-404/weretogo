@@ -1,7 +1,7 @@
 from django.urls import reverse
 from django.shortcuts import render, HttpResponse
 from django.views.generic import TemplateView
-from django.http import JsonResponse
+from django.http import JsonResponse, Http404
 
 from places.models import Place
 
@@ -47,10 +47,13 @@ class IndexView(TemplateView):
         return context
 
 
-def place_detail(request, pk:int):
-    place = Place.objects.filter(pk=pk).first()
+def place_detail(request, pk:int) -> JsonResponse:
+    try:
+        place: Place = Place.objects.get(pk=pk)
+    except Place.DoesNotExist:
+        raise Http404("Place not found")
+    
     imgs = [request.build_absolute_uri(img.image.url) for img in place.images.order_by('position')]
-    print(imgs)
     payload = {
         "title": place.title,
         "imgs": imgs,

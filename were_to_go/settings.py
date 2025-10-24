@@ -13,33 +13,34 @@ from django.core.exceptions import ImproperlyConfigured
 
 from pathlib import Path
 
-import os
 import dj_database_url
-
-try:
-    from dotenv import load_dotenv
-    load_dotenv()
-except Exception:
-    pass
+import environ
 
 
-db_url = os.getenv('DATABASE_URL')
-if not db_url:
-    raise ImproperlyConfigured('DATABASE_URL is not set')
+env = environ.Env(
+    DEBUG=(bool),
+    SECRET_KEY=(str),
+    DATABASE_URL=(str),
+    PG_CONN_MAX_AGE=(int)
+)
 
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
+# Take environment variables from .env file
+environ.Env.read_env(BASE_DIR / '.env')
+
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.getenv('SECRET_KEY')
+SECRET_KEY = env('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = env('DEBUG')
+
 
 ALLOWED_HOSTS = []
 
@@ -57,7 +58,7 @@ INSTALLED_APPS = [
     'places',
 
     'adminsortable2',
-    'ckeditor'
+    'django_ckeditor_5'
 ]
 
 MIDDLEWARE = [
@@ -95,8 +96,8 @@ WSGI_APPLICATION = 'were_to_go.wsgi.application'
 
 DATABASES = {
     'default': dj_database_url.config(
-        default=db_url,
-        conn_max_age=int(os.getenv('PG_CONN_MAX_AGE', 60))
+        default=env('DATABASE_URL'),
+        conn_max_age=env('PG_CONN_MAX_AGE')
     )
 }
 
@@ -150,3 +151,19 @@ MEDIA_ROOT = BASE_DIR / 'media'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+# CKEditor5 Settings
+
+CKEDITOR_5_CONFIGS = {
+    'default': {
+        'toolbar': {
+            'items': ['undo', 'redo', '|', 'heading', '|', 'bold', 'italic', 'fontColor',
+                      'fontBackgroundColor', '|', 'alignment:left', 'alignment:center',
+                       'alignment:right', 'alignment:justify', '|'
+                      'bulletedList', 'numberedList', 'blockQuote', 'link'],
+                    }
+
+    },
+}
+CKEDITOR_5_FILE_UPLOAD_PERMISSION = "staff"

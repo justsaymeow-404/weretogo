@@ -9,7 +9,8 @@ from places.views import IndexView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('places.urls'))
+    path('', include('places.urls')),
+    path("ckeditor5/", include('django_ckeditor_5.urls'))
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
