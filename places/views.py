@@ -29,6 +29,7 @@ class IndexView(TemplateView):
             "properties": {
                 "title": place.title,
                 "placeId": place.pk,
+                "detailsUrl": reverse('place_detail', kwargs={'pk': place.pk})
             }
         }
         return feature
@@ -48,12 +49,9 @@ class IndexView(TemplateView):
 
 def place_detail(request, pk:int):
     place = Place.objects.filter(pk=pk).first()
-    images_qs = getattr(place, 'images', None)
-    imgs = []
-
-    if images_qs is not None:
-        imgs = [img.image.url for img in images_qs.order_by('id')]
-    data = {
+    imgs = [request.build_absolute_uri(img.image.url) for img in place.images.order_by('id')]
+    print(imgs)
+    payload = {
         "title": place.title,
         "imgs": imgs,
         "description_short": place.short_description,
@@ -63,4 +61,4 @@ def place_detail(request, pk:int):
             "lat": str(place.lat)
         }
     }
-    return JsonResponse(data, json_dumps_params={"ensure_ascii": False})
+    return JsonResponse(payload, json_dumps_params={"ensure_ascii": False})
