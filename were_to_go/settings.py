@@ -56,7 +56,8 @@ INSTALLED_APPS = [
 
     'places',
 
-    'adminsortable2'
+    'adminsortable2',
+    'ckeditor'
 ]
 
 MIDDLEWARE = [
