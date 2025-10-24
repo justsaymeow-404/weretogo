@@ -17,11 +17,13 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='placeimage',
             name='image',
-            field=models.ImageField(upload_to='places/', verbose_name='Картинка'),
+            field=models.ImageField(
+                upload_to='places/', verbose_name='Картинка'),
         ),
         migrations.AlterField(
             model_name='placeimage',
             name='position',
-            field=models.PositiveIntegerField(db_index=True, default=0, help_text='Порядок показа', verbose_name='Позиция'),
+            field=models.PositiveIntegerField(
+                db_index=True, default=0, help_text='Порядок показа', verbose_name='Позиция'),
         ),
     ]

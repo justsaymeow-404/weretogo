@@ -1,12 +1,13 @@
-from django.db import models
 from django.contrib import admin
+from django.db import models
 from django.utils.html import format_html
 from django_ckeditor_5.fields import CKEditor5Field
 
 
 class Place(models.Model):
     title = models.CharField(max_length=128)
-    short_description = CKEditor5Field('Краткое описание', config_name='default')
+    short_description = CKEditor5Field(
+        'Краткое описание', config_name='default')
     long_description = CKEditor5Field('Полное описание', config_name='default')
     lng = models.DecimalField(max_digits=17, decimal_places=14)
     lat = models.DecimalField(max_digits=16, decimal_places=14)
@@ -16,9 +17,11 @@ class Place(models.Model):
 
 
 class PlaceImage(models.Model):
-    place = models.ForeignKey(Place, related_name="images", on_delete=models.CASCADE)
+    place = models.ForeignKey(
+        Place, related_name="images", on_delete=models.CASCADE)
     image = models.ImageField('Картинка', upload_to='places/')
-    position = models.PositiveIntegerField('Позиция', default=0, db_index=True, help_text='Порядок показа')
+    position = models.PositiveIntegerField(
+        'Позиция', default=0, db_index=True, help_text='Порядок показа')
 
     class Meta:
         ordering = ('position',)

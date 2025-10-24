@@ -1,6 +1,5 @@
+from adminsortable2.admin import SortableAdminBase, SortableInlineAdminMixin
 from django.contrib import admin
-
-from adminsortable2.admin import SortableInlineAdminMixin, SortableAdminBase
 
 from places.models import Place, PlaceImage
 

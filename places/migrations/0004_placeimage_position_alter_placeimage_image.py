@@ -13,7 +13,8 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='placeimage',
             name='position',
-            field=models.PositiveIntegerField(db_index=True, default=0, help_text='Порядок показа'),
+            field=models.PositiveIntegerField(
+                db_index=True, default=0, help_text='Порядок показа'),
         ),
         migrations.AlterField(
             model_name='placeimage',

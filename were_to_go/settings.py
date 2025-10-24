@@ -9,13 +9,11 @@ https://docs.djangoproject.com/en/5.2/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
-from django.core.exceptions import ImproperlyConfigured
-
 from pathlib import Path
 
 import dj_database_url
 import environ
-
+from django.core.exceptions import ImproperlyConfigured
 
 env = environ.Env(
     DEBUG=(bool),
@@ -160,10 +158,9 @@ CKEDITOR_5_CONFIGS = {
         'toolbar': {
             'items': ['undo', 'redo', '|', 'heading', '|', 'bold', 'italic', 'fontColor',
                       'fontBackgroundColor', '|', 'alignment:left', 'alignment:center',
-                       'alignment:right', 'alignment:justify', '|'
+                      'alignment:right', 'alignment:justify', '|'
                       'bulletedList', 'numberedList', 'blockQuote', 'link'],
-                    }
-
+        }
     },
 }
 CKEDITOR_5_FILE_UPLOAD_PERMISSION = "staff"

@@ -15,7 +15,8 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name='Place',
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                ('id', models.BigAutoField(auto_created=True,
+                 primary_key=True, serialize=False, verbose_name='ID')),
                 ('title', models.CharField(max_length=128)),
                 ('short_description', models.TextField(blank=True, null=True)),
                 ('long_description', models.TextField(blank=True, null=True)),
@@ -26,9 +27,11 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name='PlaceImage',
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                ('id', models.BigAutoField(auto_created=True,
+                 primary_key=True, serialize=False, verbose_name='ID')),
                 ('image', models.ImageField(upload_to='place_images/')),
-                ('place', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='places.place')),
+                ('place', models.ForeignKey(
+                    on_delete=django.db.models.deletion.CASCADE, to='places.place')),
             ],
         ),
     ]

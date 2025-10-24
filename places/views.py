@@ -1,23 +1,22 @@
+from typing import Any, Dict, Iterable
+
+from django.http import Http404, JsonResponse
 from django.urls import reverse
-from django.shortcuts import render, HttpResponse
 from django.views.generic import TemplateView
-from django.http import JsonResponse, Http404
 
 from places.models import Place
-
-from typing import Any, Dict, Iterable
 
 
 class IndexView(TemplateView):
     """
     View main page.
     """
-    
+
     template_name = 'places/index.html'
     features = []
 
     def get_queryset(self):
-        return (Place.objects.all().only('title', 'lat', 'lng')) 
+        return (Place.objects.all().only('title', 'lat', 'lng'))
 
     def to_feature(self, place: Place) -> Dict[str, Any]:
         feature = {
@@ -43,17 +42,19 @@ class IndexView(TemplateView):
     def get_context_data(self, **kwargs):
         context = super(IndexView, self).get_context_data(**kwargs)
         context['title'] = 'Куда пойти — Москва глазами Артёма'
-        context["places_geojson"] = self.build_feature_collection(self.get_queryset())
+        context["places_geojson"] = self.build_feature_collection(
+            self.get_queryset())
         return context
 
 
-def place_detail(request, pk:int) -> JsonResponse:
+def place_detail(request, pk: int) -> JsonResponse:
     try:
         place: Place = Place.objects.get(pk=pk)
     except Place.DoesNotExist:
         raise Http404("Place not found")
-    
-    imgs = [request.build_absolute_uri(img.image.url) for img in place.images.order_by('position')]
+
+    imgs = [request.build_absolute_uri(img.image.url)
+            for img in place.images.order_by('position')]
     payload = {
         "title": place.title,
         "imgs": imgs,
