@@ -1,4 +1,6 @@
 from django.db import models
+from django.contrib import admin
+from django.utils.html import format_html
 
 
 class Place(models.Model):
@@ -14,4 +16,17 @@ class Place(models.Model):
 
 class PlaceImage(models.Model):
     place = models.ForeignKey(Place, related_name="images", on_delete=models.CASCADE)
-    image = models.ImageField(upload_to='places')
+    image = models.ImageField('Картинка', upload_to='places/')
+    position = models.PositiveIntegerField('Позиция', default=0, db_index=True, help_text='Порядок показа')
+
+    class Meta:
+        ordering = ('position',)
+
+    def __str__(self):
+        return f'{self.place} - {self.image.name}'
+
+    @admin.display(description='Превью')
+    def image_preview(self):
+        if not self.image:
+            return '-'
+        return format_html('<img src="{}" style="max-height:180px; border-radius:4px;">', self.image.url)

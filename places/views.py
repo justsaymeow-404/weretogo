@@ -49,7 +49,7 @@ class IndexView(TemplateView):
 
 def place_detail(request, pk:int):
     place = Place.objects.filter(pk=pk).first()
-    imgs = [request.build_absolute_uri(img.image.url) for img in place.images.order_by('id')]
+    imgs = [request.build_absolute_uri(img.image.url) for img in place.images.order_by('position')]
     print(imgs)
     payload = {
         "title": place.title,
