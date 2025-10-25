@@ -13,7 +13,6 @@ from pathlib import Path
 
 import dj_database_url
 import environ
-from django.core.exceptions import ImproperlyConfigured
 
 env = environ.Env(
     DEBUG=(bool),
