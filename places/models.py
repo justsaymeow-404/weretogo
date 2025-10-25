@@ -8,7 +8,8 @@ class Place(models.Model):
     title = models.CharField(max_length=128)
     short_description = CKEditor5Field(
         'Краткое описание', config_name='default')
-    long_description = CKEditor5Field('Полное описание', config_name='default')
+    long_description = CKEditor5Field(
+        'Полное описание', config_name='default')
     lng = models.DecimalField(max_digits=17, decimal_places=14)
     lat = models.DecimalField(max_digits=16, decimal_places=14)
 
